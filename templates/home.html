@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Routes System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Flight Routes</h2>
+
+    <h3>Available Airports</h3>
+
+    {% if airports %}
+        <div class="route-box">
+            {% for airport in airports %}
+                <p>Airport Code: <strong>{{ airport.code }}</strong></p>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="error">No airports available.</p>
+    {% endif %}
+
+    <a href="{% url 'add' %}"><button>Add Airport Route</button></a>
+    <a href="{% url 'nth' %}"><button>Find Nth Left / Right Node</button></a>
+    <a href="{% url 'long' %}"><button>Find Longest Route</button></a>
+    <a href="{% url 'short' %}"><button>Find Shortest Route</button></a>
+</div>
+
+</body>
+</html>

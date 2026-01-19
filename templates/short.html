@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shortest Route</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Shortest Route</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Start Code</label>
+        <input type="text" name="start" required>
+        <label>End Code</label>
+        <input type="text" name="end" required>
+        <button type="submit">Find</button>
+    </form>
+
+    {% if route %}
+        <div class="route-box">
+            <p><strong>From:</strong> {{ route.parent.code }}</p>
+            <p><strong>To:</strong> {{ route.child.code }}</p>
+            <p><strong>Position:</strong> {{ route.position|title }}</p>
+            <p><strong>Duration:</strong> {{ route.duration }} km</p>
+        </div>
+    {% elif request.method == "POST" %}
+        <p class="error">No route found</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-link">Back</a>
+</div>
+
+</body>
+</html>

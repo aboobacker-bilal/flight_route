@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Longest Route</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Longest Route</h2>
+
+    {% if route %}
+        <div class="route-box">
+            <p><strong>From:</strong> {{ route.parent.code }}</p>
+            <p><strong>To:</strong> {{ route.child.code }}</p>
+            <p><strong>Position:</strong> {{ route.position|title }}</p>
+            <p><strong>Duration:</strong> {{ route.duration }} KM</p>
+        </div>
+    {% else %}
+        <p class="error">No data available.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-link">Back</a>
+</div>
+
+</body>
+</html>

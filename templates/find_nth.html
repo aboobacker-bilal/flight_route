@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find Nth Node</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Find Nth Left / Right Node</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Select Position</label>
+        <select name="position" required>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+        </select>
+
+        <label>N Value</label>
+        <input type="number" name="n" min="1" required>
+
+        <button type="submit">Find</button>
+    </form>
+
+    {% if result %}
+        <div class="route-box">
+            <p><strong>Parent:</strong> {{ result.parent.code }}</p>
+            <p><strong>Child:</strong> {{ result.child.code }}</p>
+            <p><strong>Position:</strong> {{ result.position|title }}</p>
+            <p><strong>Duration:</strong> {{ result.duration }} KM</p>
+        </div>
+    {% elif request.method == "POST" %}
+        <p class="error">No rout found</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-link">Back</a>
+</div>
+
+</body>
+</html>
